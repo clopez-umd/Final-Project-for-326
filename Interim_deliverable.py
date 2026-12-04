@@ -53,16 +53,21 @@ print(hands)
 print("Cards remaining:",len(deck))
 
 
+#-------------------------------------------------------------------------------
 
 
-
-
-# Algorithm 2: Steal and Shield System (Christian Lopez)
+# Algorithm 2A: Steal and Shield System (Christian Lopez)
 # Relative parameters
 def steal_and_shield(attacking_player, target_player): 
     """
     Determines whether a player can successfully steal a card from another 
     player
+    
+    Primary Author: 
+        Christian Lopez
+        
+    Techniques: 
+        None claimed 
 
     Args: 
         attacking_player (player): The player attempting to steal a card 
@@ -133,10 +138,66 @@ def steal_and_shield(attacking_player, target_player):
 
     # Resultt - steal_and_shield(player1, player2)
     # Print ("successful steal:", result)
-        
-        
-        
-        
+
+# Non-trivial algorithm 2B: Ranking Players Scores (Christian Lopez)  
+def rank_players(final_scores):
+    """
+    Ranks players from highest score to lowest score.
+
+    Primary Author: 
+        Christian Lopez 
+    
+    Techniques: 
+        Comprehension
+        Key function with sorted()
+
+    Args:
+        final_scores (dict): Dictionary containing each player's final score.
+
+    Returns:
+        list: Players ranked from highest score to lowest score.
+    """
+
+    # Comprehension: This will create a list of player score pairs
+    player_scores = [(player, score) for player, score in
+                     final_scores.items()]
+
+    # Sorts players by their scores
+    ranked_players = sorted(player_scores, key=lambda player: player[1],
+                            reverse=True)
+
+    rankings = []
+    rank = 1 
+    previous_score = None
+    
+    for player, score in ranked_players:
+        if previous_score is not None and score != previous_score:
+            rank = rank + 1
+            
+        rankings.append((rank, player, score))
+        previous_score = score
+            
+    return rankings
+
+
+# Test function:
+# final_scores = {
+#     "Player 1": 20,
+#     "Player 2": 20,
+#     "Player 3": 12,
+#     "Player 4": 25,
+# }
+
+# rankings = rank_players(final_scores)
+
+# print("Player Rankings:")
+
+# for player in rankings:
+#     print(f"{player[0]}. {player[1]} - {player[2]} points")
+
+
+#-------------------------------------------------------------------------------
+
 
 # Algorithm 3: Swap System (Fischer Yigzaw)
 def swap_cards(player1, player2):
@@ -203,13 +264,14 @@ swap_cards(player1, player2)
 print("After swap:", player1["hand"], player2["hand"])
    
 
-
+#-------------------------------------------------------------------------------
 
 
 # Algorithm 4: Turn Management and Game Ending (Sangeeth Mathew)
 def manage_turns(players, current_player, completed_rounds, final_scores):
 	"""
-	Manages player turns, tracks completed rounds, and determines when the game ends. 
+	Manages player turns, tracks completed rounds, and determines when the 
+    game ends. 
 
 	Args:
 		players (list): List of players in the game.
@@ -222,7 +284,8 @@ def manage_turns(players, current_player, completed_rounds, final_scores):
 			   Returns None if the game ends for the next player.
 
 	Side effects:
-		Announces the next player, updates round progress, and announces the winner after 6 rounds.
+		Announces the next player, updates round progress, and announces the 
+    winner after 6 rounds.
 	"""
 	# Checks if there are players - Conditional branching
 	if len(players) == 0:
@@ -274,27 +337,27 @@ def manage_turns(players, current_player, completed_rounds, final_scores):
 	return next_player, completed_rounds
 
 # Test function
-players = ["Player 1", "Player 2", "Player 3", "Player 4"]
+# players = ["Player 1", "Player 2", "Player 3", "Player 4"]
 
-final_scores = {
-	"Player 1": 20,
-	"Player 2": 30,
-	"Player 3": 12,
-	"Player 4": 25,
-}
+# final_scores = {
+# 	"Player 1": 20,
+# 	"Player 2": 30,
+# 	"Player 3": 12,
+# 	"Player 4": 25,
+# }
 
-# Test 1: Normal turn
-current_player = "Player 1"
-completed_rounds = 3
+# # Test 1: Normal turn
+# current_player = "Player 1"
+# completed_rounds = 3
 
-current_player, completed_rounds = manage_turns(
-	players, current_player, completed_rounds, final_scores
-)
+# current_player, completed_rounds = manage_turns(
+# 	players, current_player, completed_rounds, final_scores
+# )
 
-# Test 1: Final turn of the game
-current_player = "Player 3"
-completed_rounds = 5
+# # Test 1: Final turn of the game
+# current_player = "Player 3"
+# completed_rounds = 5
 
-current_player, completed_rounds = manage_turns(
-	players, current_player, completed_rounds, final_scores
-)
+# current_player, completed_rounds = manage_turns(
+# 	players, current_player, completed_rounds, final_scores
+# )
