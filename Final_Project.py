@@ -79,12 +79,13 @@ def steal_and_shield(attacking_player, target_player):
     attacking_player.hand.append(stolen_card)
     return True
 
-    # Test function. (A successful steal would look like this:)
-    # player 1 = mockplayer (["Steal", 3, 5])
-    # player 2 = mockplayer ([7, 9, 2])
+# Test function. (A successful steal would look like this:)
+# player 1 = mockplayer (["Steal", 3, 5])
+# player 2 = mockplayer ([7, 9, 2])
 
-    # Resultt - steal_and_shield(player1, player2)
-    # Print ("successful steal:", result)
+# Result - steal_and_shield(player1, player2)
+# Print ("successful steal:", result)
+
 
 # Non-trivial algorithm 2B: Ranking Players Scores (Christian Lopez)  
 def rank_players(final_scores):
