@@ -530,4 +530,77 @@ def swap_summary(player1, player2, deck):
 #-------------------------------------------------------------------------------
 
 
-# Algorithm 4: Turn Management and Game Ending (Sangeeth Mathew)
+# Algorithm 4A: Turn Management (Sangeeth Mathew)
+def manage_turns(players, current_player, completed_rounds, final_scores):
+    """
+    Advances to the next player and tracks completed rounds.
+
+    Primary Author:
+        Sangeeth Mathew
+
+    Techniques:
+        None
+
+    Args:
+        players (list): Player names in turn order.
+        current_player (int): Index of the player who just finished a turn.
+        completed_rounds (int): Number of rounds already completed.
+        final_scores (dict): Each player's total saved points.
+
+    Returns:
+        tuple: The next player index and the updated round count.
+
+    Side Effects:
+        Announces the final results after six completed rounds.
+    """
+    # Moves to the next player
+    current_player += 1
+
+    # Completes one round after the last player has taken a turn
+    if current_player == len(players):
+        current_player = 0
+        completed_rounds += 1
+
+        # Announces the results at the end of the last round
+        if completed_rounds == 6:
+            announce_results(final_scores)
+
+    return current_player, completed_rounds
+
+
+# Algorithm 4B: Final Results (Sangeeth Mathew)
+def announce_results(final_scores):
+    """
+    Displays the final rankings and announces the winner or tie.
+
+    Primary Author:
+        Sangeeth Mathew
+
+    Techniques:
+        None
+
+    Args:
+        final_scores (dict): Each player's total saved points.
+
+    Side Effects:
+        Prints the final rankings and the names of all first-place players.
+    """
+    rankings = rank_players(final_scores)
+    winners = []
+
+    # Displays the standings and collects each first-place player
+    print("\nFinal rankings:")
+    for result in rankings:
+        rank = result[0]
+        player = result[1]
+        score = result[2]
+        print(rank, "-", player, "-", score, "points")
+
+        if rank == 1:
+            winners.append(player)
+
+    # Announces a single winner or lists everyone tied for first
+    if len(winners) == 1:
+        print("Winner:", winners[0])
+    else:
+        print("Tie between:", ", ".join(winners))
