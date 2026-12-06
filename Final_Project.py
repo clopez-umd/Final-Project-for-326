@@ -377,9 +377,156 @@ def rank_players(final_scores):
 #-------------------------------------------------------------------------------
 
 
-# Algorithm 3: Swap System (Fischer Yigzaw)
+# Algorithm 3A: Swap System (Fischer Yigzaw)
+def swap_cards(player1, player2, deck):
+    """
+    Swaps one random card between the two players.
+    
+    Primary Author:
+        Fischer Yigzaw
+    
+    Techniques: 
+        None 
+    
+    Args: 
+        player1 (dict): The player using the swap card.
+        player2 (dict): The player that is being targeted.
+        deck (Deck): The deck with the discard pile.
+    
+    Returns: 
+        None: Both players' hands are to be updated directly.
+    
+    Side Effects: 
+        Removes the Swap card from player1's hand.
+        Adds the used Swap card to the discard pile. 
+        Replaces one random card between both the players. 
+    
+    Raises: 
+        ValueError: If a player swaps with themsevles, and don't have a
+        SWAP card, or either has no cards avaiable to replace. 
+    
+    Iteration:
+        Uses a for loop to check each of the cards in player1's hand for SWAP.
+    """
+    # Checks if both of the players are the same (Conditional branching)
+    if player1 is player2:
+        raise ValueError("Players cannot swap with themselves")
+    # Checks each cards in player1's hand for Swap
+    swap_card = None
+    for card in player1["hand"]:
+        if card == "Swap":
+            swap_card = card
+            break
+    
+    # Checks if player1 has a Swap card
+    if swap_card is None:
+        raise ValueError("Player 1 does not have a Swap card")
+    if len(player1["hand"]) < 2 or len(player2["hand"]) == 0:
+        raise ValueError("Both players need a card to exchange")
+    
+    # Removes the used Swap card (Side effect)
+    
+    player1["hand"].remove(swap_card)
+    deck.discard_card(swap_card)
+    
+    # Randomly selects one card for each player's hand
+    
+    card1 = random.choice(player1["hand"])
+    card2 = random.choice(player2["hand"])
+    
+    # Exchanges the cards and updates players' hands (Side effect)
+    player1["hand"].remove(card1)
+    player2["hand"].remove(card2)
+    player1["hand"].append(card2)
+    player2["hand"].append(card1)
+    
+# Test function:
+# deck = Deck([1, 2, 3, 4, 5])
+# player1 = {"hand": [3, 5, 8, "Swap"]}
+# player2 = {"hand": [2, 6, 9]}
+#
+# print("Before swap:", player1["hand"], player2["hand"])
+# swap_cards(player1, player2, deck)
+# print("After swap:", player1["hand"], player2["hand"])
+# print("Discard pile:", deck.discarded)
 
-
+# Algorithm 3B: Swap Result Summary (Fischer Yigzaw)
+def swap_summary(player1, player2, deck):
+    """
+    Does the Swap and calculates the change in points from both players' hands.  
+    
+    Primary Author:
+        Fischer Yigzaw
+    
+    Techniques: 
+        F-strings containing expressions
+        Sequence unpacking 
+    
+    Args: 
+        player1 (dict): The player using the swap card.
+        player2 (dict): The player that is being targeted.
+        deck (Deck): The deck with the discard pile.
+    
+    Returns: 
+        str: A summary of the change in points for both players (+ or - points).
+    
+    Side Effects: 
+        Updates both players' hands.
+        Updates discard pile by calling the swap_cards functions. 
+    
+    Raises: 
+        ValueError: If a player swaps with themsevles, and don't have a
+        Swap card, or either has no cards avaiable to replace. 
+    
+    Iteration:
+        Uses a for loop to check each of the cards in players' hand and calculate their points before and after the swap
+        .
+    """
+    # Calculates both players' points before the swap 
+    before_swap_points = []
+    
+    for player in (player1, player2):
+        total = 0 
+        for card in player["hand"]:
+            if isinstance(card, int):
+                total += card
+        before_swap_points.append(total)
+    
+    # Performs that swap using Algorithm 3A
+    swap_cards(player1, player2, deck)
+    
+    # Calculates both players' points after swap
+    
+    after_swap_points = []
+    
+    for player in (player1, player2):
+        total = 0 
+        for card in player["hand"]:
+            if isinstance(card, int):
+                total += card
+        after_swap_points.append(total)
+    
+    # Assigns each player's points (Sequence unpacking)
+    before1, before2 = before_swap_points
+    after1, after2 = after_swap_points
+    
+    # Calculates the change in points - positive or negative points
+    # (F-strings containing expressions)
+    summary = (
+        f"Player 1 point change: {after1 - before1}\n"
+        f"Player 2 point change: {after2 - before2}"
+    )
+    return summary
+    
+# Test function:
+# deck = Deck([1, 2, 3, 4, 5])
+# player1 = {"hand": [3, 5, 8, "Swap"]}
+# player2 = {"hand": [2, 6, 9]}
+#
+# print("Before swap:", player1["hand"], player2["hand"])
+# print(swap_summary(player1, player2, deck))
+# print("After swap:", player1["hand"], player2["hand"])
+# print("Discard pile:", deck.discarded)  
 #-------------------------------------------------------------------------------
 
 
