@@ -531,15 +531,14 @@ def swap_summary(player1, player2, deck):
 
 
 # Algorithm 4A: Turn Management (Sangeeth Mathew)
-def manage_turns(players, current_player, completed_rounds, final_scores):
-    """
+def m
     Advances to the next player and tracks completed rounds.
 
     Primary Author:
         Sangeeth Mathew
 
     Techniques:
-        None
+        Conditional expressions
 
     Args:
         players (list): Player names in turn order.
@@ -548,24 +547,26 @@ def manage_turns(players, current_player, completed_rounds, final_scores):
         final_scores (dict): Each player's total saved points.
 
     Returns:
-        tuple: The next player index and the updated round count.
+        tuple: The next player index and the updated round couanage_turns(players, current_player, completed_rounds, final_scores):
+    """nt.
 
     Side Effects:
         Announces the final results after six completed rounds.
     """
-    # Moves to the next player
-    current_player += 1
+    # Checks whether the last player has finished their turn
+    next_player = current_player + 1
+    round_finished = next_player == len(players)
 
-    # Completes one round after the last player has taken a turn
-    if current_player == len(players):
-        current_player = 0
+    # Returns to the first player when a new round begins
+    next_player = 0 if round_finished else next_player
+
+    # Counts the round and announces results after the sixth round
+    if round_finished:
         completed_rounds += 1
-
-        # Announces the results at the end of the last round
         if completed_rounds == 6:
             announce_results(final_scores)
 
-    return current_player, completed_rounds
+    return next_player, completed_rounds
 
 
 # Algorithm 4B: Final Results (Sangeeth Mathew)
@@ -604,3 +605,51 @@ def announce_results(final_scores):
         print("Winner:", winners[0])
     else:
         print("Tie between:", ", ".join(winners))
+
+
+# Algorithm 4C: Turn Action Selection (Sangeeth M+athew)
+def choose_turn_action(hand, opponent_hands):
+    """
+    Determines which actions are legal and asks the player to choose one.
+
+    Primary Author:
+        Reference draft
+
+    Techniques:
+        Set operations (intersection)
+
+    Args:
+        hand (list): Cards in the current player's hand.
+        opponent_hands (list): Hands belonging to the other players.
+
+    Returns:
+        str: "save", "steal", "swap", or "skip" if no action is available.
+
+    Side Effects:
+        Prompts the player until they enter a legal action.
+    """
+    # Checks which special actions have an eligible opponent
+    special_actions = set()
+    if any(opponent_hands):
+        special_actions.add("Steal")
+        if len(hand) >= 2:
+            special_actions.add("Swap")
+
+    # Keeps only special actions the player has a card for
+    legal_actions = set(hand) & special_actions
+
+    # Allows Save if the player has at least one numbered card
+    if any(isinstance(card, int) for card in hand):
+        legal_actions.add("Save")
+
+    # Skips the action when the player cannot make a legal move
+    if not legal_actions:
+        return "skip"
+
+    # Prompts the player until they select an action from the menu
+    options = ", ".join(sorted(legal_actions))
+    while True:
+        action = input("Choose an action (" + options + "): ").strip().title()
+        if action in legal_actions:
+            return action.lower()
+        print("Choose one of the listed actions.")
