@@ -529,9 +529,9 @@ def swap_summary(player1, player2, deck):
 # print("Discard pile:", deck.discarded)  
 #-------------------------------------------------------------------------------
 
-
 # Algorithm 4A: Turn Management (Sangeeth Mathew)
-def m
+def manage_turns(players, current_player, completed_rounds, final_scores):
+    """
     Advances to the next player and tracks completed rounds.
 
     Primary Author:
@@ -547,8 +547,7 @@ def m
         final_scores (dict): Each player's total saved points.
 
     Returns:
-        tuple: The next player index and the updated round couanage_turns(players, current_player, completed_rounds, final_scores):
-    """nt.
+        tuple: The next player index and the updated round count.
 
     Side Effects:
         Announces the final results after six completed rounds.
@@ -607,7 +606,7 @@ def announce_results(final_scores):
         print("Tie between:", ", ".join(winners))
 
 
-# Algorithm 4C: Turn Action Selection (Sangeeth M+athew)
+# Algorithm 4C: Turn Action Selection (Sangeeth Mathew)
 def choose_turn_action(hand, opponent_hands):
     """
     Determines which actions are legal and asks the player to choose one.
