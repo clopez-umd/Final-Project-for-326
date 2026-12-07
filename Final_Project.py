@@ -479,8 +479,8 @@ def swap_summary(player1, player2, deck):
         Swap card, or either has no cards avaiable to replace. 
     
     Iteration:
-        Uses a for loop to check each of the cards in players' hand and calculate their points before and after the swap
-        .
+        Uses a for loop to check each of the cards in players' hand and 
+        calculate their points before and after the swap.
     """
     # Calculates both players' points before the swap 
     before_swap_points = []
