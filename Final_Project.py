@@ -1,4 +1,4 @@
-# Algorithm 1: Card Distribution (Bethel Hailegebriel)
+# Algorithm 1A: Card Distribution (Bethel Hailegebriel)
 
 import random
 
@@ -36,7 +36,7 @@ class Deck:
         """
         return len(self.cards)
 
-    # Algorithm 1A: Deck Refill (Bethel Hailegebriel)
+    # Algorithm 1B: Deck Refill (Bethel Hailegebriel)
     def refill_deck(self, required_cards):
         """
         Refills the deck using discarded special cards
@@ -195,40 +195,40 @@ class Deck:
 
 
 # Test code
-if __name__ == "__main__":
+# if __name__ == "__main__":
 
-    # Creates 30 numbered cards
-    cards = list(range(1, 31))
+#     # Creates 30 numbered cards
+#     cards = list(range(1, 31))
 
-    # Adds 12 special cards
-    cards.extend(["Steal"] * 4)
-    cards.extend(["Shield"] * 4)
-    cards.extend(["Swap"] * 4)
+#     # Adds 12 special cards
+#     cards.extend(["Steal"] * 4)
+#     cards.extend(["Shield"] * 4)
+#     cards.extend(["Swap"] * 4)
 
-    # Creates an instance of the Deck class
-    deck = Deck(cards)
+#     # Creates an instance of the Deck class
+#     deck = Deck(cards)
 
-    # Creates four players
-    players = ["Player 1", "Player 2",
-               "Player 3", "Player 4"]
+#     # Creates four players
+#     players = ["Player 1", "Player 2",
+#                "Player 3", "Player 4"]
 
-    print("Starting deck:", len(deck))
+#     print("Starting deck:", len(deck))
 
-    # Distributes five cards to each player
-    hands = deck.distribute_card(players)
+#     # Distributes five cards to each player
+#     hands = deck.distribute_card(players)
 
-    print(hands)
-    print("Cards remaining:", len(deck))
+#     print(hands)
+#     print("Cards remaining:", len(deck))
 
-    # Tests drawing a new card
-    new_card = deck.draw_card()
+#     # Tests drawing a new card
+#     new_card = deck.draw_card()
 
-    if new_card is not None:
-        hands["Player 1"]["hand"].append(new_card)
+#     if new_card is not None:
+#         hands["Player 1"]["hand"].append(new_card)
 
-    print("Player 1 drew:", new_card)
-    print("Updated Player 1 hand:", hands["Player 1"]["hand"])
-    print("Cards remaining:", len(deck))
+#     print("Player 1 drew:", new_card)
+#     print("Updated Player 1 hand:", hands["Player 1"]["hand"])
+#     print("Cards remaining:", len(deck))
 
 
 #-------------------------------------------------------------------------------
@@ -334,6 +334,9 @@ def rank_players(final_scores):
 
     Returns:
         list: Players ranked from highest score to lowest score.
+        
+    Side Effects: 
+        None
     """
 
     # Comprehension: This will create a list of player score pairs
