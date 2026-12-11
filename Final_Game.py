@@ -2,6 +2,20 @@
 
 import random
 
+def load_cards():
+    cards = []
+
+    with open("cards.txt", "r") as file:
+        for line in file:
+            card = line.strip()
+
+            if card.isdigit():
+                cards.append(int(card))
+            else:
+                cards.append(card)
+
+    return cards
+
 class Deck:
     """Manages the available cards and discard pile."""
 
@@ -214,7 +228,7 @@ def steal_and_shield(attacking_player, target_player, deck=None):
         attacking_player (dict): Dictionary containing the attacking players
             hand
         target_player(dict): Dictionary containing the target players hand
-        deck (####): Deck object that will discard steal and shield cards
+        deck (Deck): Deck object that will discard steal and shield cards
 
     Returns: 
         Boolean: True if the steal is successful, False if the steal cannot be
@@ -578,11 +592,8 @@ def choose_turn_action(hand, opponent_hands):
 
 if __name__ == "__main__":
 
-    cards = list(range(1, 31)) # --> creates 42 cards
-    cards.extend(["Steal"] * 4)
-    cards.extend(["Shield"] * 4)
-    cards.extend(["Swap"] * 4)
-    
+    cards = load_cards()
+        
     random.shuffle(cards) # --> shuffles cards
     deck = Deck(cards) # --> creates deck
     players = ["player 1", "player 2", "player 3", "player 4"] # creates players
