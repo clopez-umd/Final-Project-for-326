@@ -283,7 +283,7 @@ def steal_and_shield(attacking_player, target_player, deck=None):
     # Adds stolen card to attacking players hand
     attacking_player["hand"].append(stolen_card)
     
-    return True
+    return stolen_card
         
 
 # Non-trivial algorithm 2B: Ranking Players Scores (Christian Lopez)  
@@ -669,12 +669,17 @@ if __name__ == "__main__":
             
             print("\n")
             # Lets get some steals and shields! 
-            steal_succeeded = steal_and_shield(player_hands[current_player], 
+            stolen_card = steal_and_shield(player_hands[current_player], 
                                             player_hands[target_name], deck)
             
-            if steal_succeeded: 
-                print(current_player, "stole a card from", target_name)
-            else: 
+            if stolen_card:
+                if isinstance(stolen_card, int): 
+                    print(current_player, "stole a", stolen_card, 
+                          "point card from", target_name)
+                else: 
+                    print(current_player, "stole a", stolen_card, "card from", 
+                          target_name)
+            else:
                 print("\n")
             
         # Lets get some swaps into the game!
