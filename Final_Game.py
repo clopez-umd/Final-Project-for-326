@@ -3,6 +3,16 @@
 import random
 
 def load_cards():
+    """
+    Loads the cards from the cards.txt file
+    
+    Returns: 
+        list: A list containing all the cards in the deck
+    
+    Side Effects: 
+        Reads card data from cards.txt
+        Converts numbered cards into integers.
+    """
     cards = []
 
     with open("cards.txt", "r") as file:
@@ -231,8 +241,8 @@ def steal_and_shield(attacking_player, target_player, deck=None):
         deck (Deck): Deck object that will discard steal and shield cards
 
     Returns: 
-        Boolean: True if the steal is successful, False if the steal cannot be
-        performed or is blocked by a shield
+        int or str or bool: The stolen card if the steal succeeds, or False if 
+            the steal cannot be performed or is blocked
 
     Side Effects: 
         Removes the steal card from attacking players hand
@@ -479,7 +489,7 @@ def manage_turns(players, current_player, completed_rounds, final_scores):
         players (list): Player names in turn order.
         current_player (int): Index of the player who just finished a turn.
         completed_rounds (int): Number of rounds already completed.
-        final_scores (dict): Each player's total saved points.
+        final_scores (dict): Total points.
 
     Returns:
         tuple: The next player index and the updated round count.
@@ -515,7 +525,7 @@ def announce_results(final_scores):
         None
 
     Args:
-        final_scores (dict): Each player's total saved points.
+        final_scores (dict): Each player's total points.
 
     Side Effects:
         Prints the final rankings and the names of all first-place players.
